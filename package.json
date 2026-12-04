@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "test:rules": "node scripts/run-rules.mjs"
+    "test": "node --test"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",

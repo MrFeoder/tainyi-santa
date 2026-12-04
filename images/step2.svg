@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 607" width="972" height="607">
+  <rect width="972" height="607" fill="#EAF7FF"/>
+  <rect x="150" y="100" width="672" height="410" rx="28" fill="#fff"/>
+  <rect x="150" y="100" width="672" height="64" rx="28" fill="#DCF2FF"/>
+  <rect x="150" y="140" width="672" height="24" fill="#DCF2FF"/>
+  <text x="190" y="142" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#1D1D1D">Вишлист участников</text>
+  <g font-family="Inter, sans-serif" font-size="19" fill="#1D1D1D">
+    <rect x="190" y="196" width="592" height="56" rx="12" fill="#F0F9FF"/>
+    <text x="214" y="232">Маша — кружка с личной надписью</text>
+    <rect x="190" y="268" width="592" height="56" rx="12" fill="#F0F9FF"/>
+    <text x="214" y="304">Егор — книга с запиской внутри</text>
+    <rect x="190" y="340" width="592" height="56" rx="12" fill="#F0F9FF"/>
+    <text x="214" y="376">Аня — набор чая и сладостей</text>
+    <rect x="190" y="412" width="592" height="56" rx="12" fill="#F0F9FF"/>
+    <text x="214" y="448">Дима — уютные носки</text>
+  </g>
+  <g fill="#49BAF9">
+    <circle cx="180" cy="224" r="9"/><circle cx="180" cy="296" r="9"/>
+    <circle cx="180" cy="368" r="9"/><circle cx="180" cy="440" r="9"/>
+  </g>
+  <text x="486" y="556" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" fill="#66727c">Ожидаем жеребьёвку…</text>
+</svg>

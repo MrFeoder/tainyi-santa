@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 607" width="972" height="607">
+  <rect width="972" height="607" fill="#EAF7FF"/>
+  <circle cx="486" cy="280" r="190" fill="#DCF2FF"/>
+  <g>
+    <rect x="330" y="270" width="180" height="160" rx="14" fill="#49BAF9"/>
+    <rect x="322" y="250" width="196" height="44" rx="10" fill="#2FAEF4"/>
+    <rect x="404" y="250" width="32" height="180" fill="#fff" opacity=".85"/>
+    <path d="M418 250 q-42-46-62-10 q22 10 62 10M418 250 q42-46 62-10 q-22 10-62 10" fill="#fff" stroke="#fff" stroke-width="6"/>
+    <rect x="462" y="330" width="180" height="160" rx="14" fill="#E35B5B"/>
+    <rect x="454" y="310" width="196" height="44" rx="10" fill="#C62828"/>
+    <rect x="536" y="310" width="32" height="180" fill="#fff" opacity=".85"/>
+    <path d="M550 310 q-42-46-62-10 q22 10 62 10M550 310 q42-46 62-10 q-22 10-62 10" fill="#fff" stroke="#fff" stroke-width="6"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#1D1D1D" text-anchor="middle">
+    <text x="486" y="110">Дари анонимно — сохраняй интригу!</text>
+    <text x="486" y="530">Кому ты выпал — узнаешь после жеребьёвки</text>
+  </g>
+  <g fill="#fff" opacity=".9">
+    <circle cx="180" cy="150" r="5"/><circle cx="790" cy="180" r="6"/><circle cx="250" cy="470" r="4"/><circle cx="760" cy="480" r="5"/>
+  </g>
+</svg>

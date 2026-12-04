@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 607" width="972" height="607">
+  <rect width="972" height="607" fill="#EAF7FF"/>
+  <circle cx="820" cy="110" r="70" fill="#DCF2FF"/>
+  <circle cx="130" cy="500" r="90" fill="#DCF2FF"/>
+  <rect x="330" y="80" width="312" height="450" rx="38" fill="#1D1D1D"/>
+  <rect x="344" y="98" width="284" height="414" rx="26" fill="#F0F9FF"/>
+  <rect x="430" y="106" width="112" height="10" rx="5" fill="#1D1D1D"/>
+  <text x="486" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#1D1D1D">Присоединиться</text>
+  <rect x="380" y="210" width="212" height="46" rx="12" fill="#fff" stroke="#d5d9dd" stroke-width="2"/>
+  <text x="398" y="240" font-family="Inter, sans-serif" font-size="18" fill="#66727c">Твоё имя</text>
+  <rect x="380" y="278" width="212" height="110" rx="12" fill="#fff" stroke="#d5d9dd" stroke-width="2"/>
+  <text x="398" y="308" font-family="Inter, sans-serif" font-size="18" fill="#66727c">Вишлист</text>
+  <rect x="380" y="412" width="212" height="54" rx="12" fill="#49BAF9"/>
+  <text x="486" y="447" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#fff">Присоединиться</text>
+  <g fill="#fff" stroke="#49BAF9" stroke-width="4">
+    <circle cx="180" cy="210" r="38"/><circle cx="800" cy="250" r="44"/>
+    <circle cx="160" cy="370" r="30"/><circle cx="830" cy="410" r="34"/>
+  </g>
+  <g fill="#49BAF9">
+    <circle cx="180" cy="200" r="10"/><circle cx="800" cy="238" r="12"/>
+    <path d="M162 224 q18-20 36 0Z"/><path d="M778 266 q22-24 44 0Z"/>
+  </g>
+</svg>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+<title>Тайный Санта — Тайный 5м</title>
+<meta name="description" content="Тайный Санта «Тайный 5м» — присоединяйся к игре, заполни анкету и жди жеребьёвку.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="logo" href="#" aria-label="followish — на главную">
+      <svg viewBox="0 0 127 29" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="0" y="21" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#000">followish</text>
+      </svg>
+    </a>
+    <div class="appbar-right">
+      <a class="top-link desktop-only" href="#" data-open="ideas">Идеи подарков&nbsp;<span class="fire">🔥</span></a>
+      <button class="btn-login" id="loginBtn" type="button">Войти</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page">
+
+    <section class="card">
+      <img class="hero" src="images/hero.svg" alt="Олени с Сантой в санях">
+      <div class="game-body">
+        <span class="chip" id="statusChip">Ожидается жеребьёвка</span>
+        <h1 class="game-title">Тайный 5м</h1>
+        <span class="bold">Сумма на подарок:&nbsp;1&nbsp;000&nbsp;₽</span>
+        <span class="bold">Организатор:&nbsp;Егор Трунов</span>
+        <button class="primary-btn" id="joinBtn" type="button">Присоединиться к игре</button>
+      </div>
+    </section>
+
+    <section class="card card--blue">
+      <div class="about-body">
+        <h1>Что такое «Тайный Санта»?</h1>
+        <span class="about-text">Это игра, в которой участники анонимно обмениваются подарками. Каждый становится Тайным Сантой для другого и готовит ему сюрприз</span>
+      </div>
+      <img class="santa-img" src="images/santa.svg" alt="">
+    </section>
+
+    <section class="card card--how">
+      <div class="how-inner">
+        <h1>Как это работает?</h1>
+        <div class="steps">
+          <article class="step">
+            <img class="step-img" src="images/step1.svg" alt="Присоединяйся к игре">
+            <span class="step-caption">ШАГ 1</span>
+            <h3 class="step-title">Присоединяйся к игре</h3>
+            <span class="step-text">Организатор создал игру и пригласил тебя участвовать. Нажми на «Присоединиться», чтобы не пропустить всё самое интересное</span>
+          </article>
+          <article class="step">
+            <img class="step-img" src="images/step2.svg" alt="Заполни анкету и ожидай жеребьёвку">
+            <span class="step-caption">ШАГ 2</span>
+            <h3 class="step-title">Заполни анкету и ожидай жеребьёвку</h3>
+            <span class="step-text">Добавь вишлист или напиши пожелания текстом</span>
+          </article>
+          <article class="step">
+            <img class="step-img" src="images/step3.svg" alt="Дари подарки анонимно, сохраняя интригу">
+            <span class="step-caption">ШАГ 3</span>
+            <h3 class="step-title">Дари подарки анонимно, сохраняя интригу</h3>
+            <span class="step-text">После жеребьёвки ты узнаешь, кому будешь дарить подарок. Подготовь сюрприз и не раскрывай себя до самого праздника!</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint" style="text-align:center">Панель организатора — <button type="button" id="organizerBtn" class="link-btn">открыть</button></p>
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <button class="nav-item" type="button" id="cabinetBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.4 0-8 2.7-8 6v1h16v-1c0-3.3-3.6-6-8-6Z"/></svg>
+    <span>Личный кабинет</span>
+  </button>
+  <button class="nav-item" type="button" data-open="ideas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-1H9v1Zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+    <span>Идеи подарков</span>
+  </button>
+</nav>
+
+<button class="help-btn" id="helpBtn" type="button" aria-label="Помощь">?</button>
+<div class="help-bubble" id="helpBubble">Нужна помощь? Посмотри раздел «Как это работает» ниже или напиши организатору. Если ты уже в игре — открой «Личный кабинет», чтобы узнать своего подопечного.</div>
+
+<div class="overlay" id="joinOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <h2 id="joinTitle">Присоединиться к игре</h2>
+    <p>Заполни анкету — организатор увидит твои пожелания, а после жеребьёвки ты узнаешь, кому дарить подарок.</p>
+    <form id="joinForm">
+      <label class="field">Твоё имя
+        <input id="joinName" type="text" placeholder="Например, Маша" maxlength="40" required>
+      </label>
+      <label class="field">Вишлист (необязательно)
+        <textarea id="joinWish" rows="3" placeholder="Что бы ты хотела получить в подарок?"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" data-close>Отмена</button>
+        <button class="primary-btn" type="submit">Присоединиться</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="cabinetOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cabinetTitle">
+    <h2 id="cabinetTitle">Личный кабинет</h2>
+    <div id="cabinetContent"></div>
+    <div class="modal-actions">
+      <button class="secondary-btn" type="button" data-close>Закрыть</button>
+      <button class="secondary-btn" type="button" id="changeFormBtn">Изменить анкету</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="organizerOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="organizerTitle">
+    <h2 id="organizerTitle">Панель организатора</h2>
+    <p>Участники игры «Тайный 5м». После того как все присоединятся, проведи жеребьёвку — каждый получит случайного подопечного, но не себя.</p>
+    <button class="secondary-btn" type="button" id="copyLinkBtn" style="width:100%;margin-bottom:16px">Скопировать ссылку-приглашение</button>
+    <ul class="participant-list" id="participantList"></ul>
+    <p class="field" style="margin-top:18px">Добавить участника вручную
+      <input id="orgName" type="text" placeholder="Имя участника" maxlength="40">
+    </p>
+    <p class="field">Вишлист участника (необязательно)
+      <input id="orgWish" type="text" placeholder="Пожелания по подарку" maxlength="200">
+    </p>
+    <button class="secondary-btn" type="button" id="addPlayerBtn" style="width:100%">Добавить участника</button>
+    <p class="hint" id="organizerHint"></p>
+    <div class="modal-actions">
+      <button class="danger-btn" type="button" id="resetBtn">Сбросить</button>
+      <button class="secondary-btn" type="button" data-close>Закрыть</button>
+      <button class="primary-btn" type="button" id="drawBtn">Провести жеребьёвку</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="loginOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Вход организатора</h2>
+    <p>Введите email и пароль, чтобы открыть панель организатора.</p>
+    <form id="loginForm">
+      <label class="field">Email
+        <input id="loginEmail" type="email" autocomplete="username" required>
+      </label>
+      <label class="field">Пароль
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="hint" id="loginError"></p>
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" data-close>Отмена</button>
+        <button class="primary-btn" type="submit">Войти</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="ideasOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ideasTitle">
+    <h2 id="ideasTitle">Идеи подарков 🔥</h2>
+    <p>До 1 000 ₽ можно подобрать что-то приятное и личное:</p>
+    <ul class="ideas">
+      <li>Кружка с личной надписью или фото</li>
+      <li>Книга по интересам с запиской внутри</li>
+      <li>Набор чая, кофе или сладостей</li>
+      <li>Уютные носки, плед или свеча</li>
+      <li>Настольная игра или пазл</li>
+      <li>Сертификат в любимое кафе</li>
+    </ul>
+    <div class="modal-actions"><button class="primary-btn" type="button" data-close>Понятно</button></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -43,7 +43,8 @@ function closeAll() {
 }
 
 async function start() {
-  const { db, auth, fs } = await import('./firebase.js');
+  const { db, auth, fs, authReady } = await import('./firebase.js');
+  await authReady;
   const store = createStore(fs, db, auth, generateGameId);
   const search = window.location.search;
   const createMode = isCreateMode(search);

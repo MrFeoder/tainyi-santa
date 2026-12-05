@@ -4,6 +4,7 @@ import {
   signInAnonymously,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
+  onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
   getFirestore,
@@ -22,6 +23,13 @@ import { firebaseConfig } from './firebase-config.js';
 
 const app = initializeApp(firebaseConfig);
 const authInstance = getAuth(app);
+
+export const authReady = new Promise((resolve) => {
+  const unsubscribe = onAuthStateChanged(authInstance, () => {
+    unsubscribe();
+    resolve();
+  });
+});
 
 export const db = getFirestore(app);
 

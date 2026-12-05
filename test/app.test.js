@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handleDeepLink, formatError, isCreateMode } from '../app.js';
+import { handleDeepLink, formatError, isCreateMode, isMissingGame } from '../app.js';
+
+test('отсутствующая игра отличается от существующей', () => {
+  assert.equal(isMissingGame({ game: null, players: [], assignments: [] }), true);
+  assert.equal(isMissingGame({ game: { drawn: false }, players: [], assignments: [] }), false);
+});
 
 test('без ссылки на игру включается режим создания', () => {
   assert.equal(isCreateMode(''), true);

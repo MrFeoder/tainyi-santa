@@ -4,6 +4,7 @@ import { createStore } from '../store.js';
 
 function createFake(uid = 'player-uid') {
   const docs = new Map();
+  const subscriptions = [];
   const auth = {
     currentUser: { uid },
     async signInAnonymously() {
@@ -35,7 +36,10 @@ function createFake(uid = 'player-uid') {
         .filter(([path]) => path.startsWith(`${ref.path}/`))
         .map(([path, data]) => ({ id: path.slice(ref.path.length + 1), data: () => ({ ...data }) })),
     }),
-    onSnapshot: () => () => {},
+    onSnapshot: (ref, callback) => {
+      subscriptions.push({ ref, callback });
+      return () => {};
+    },
     writeBatch: () => {
       const ops = [];
       return {
@@ -51,7 +55,7 @@ function createFake(uid = 'player-uid') {
     },
     serverTimestamp: () => 'NOW',
   };
-  return { docs, fs, auth };
+  return { docs, fs, auth, subscriptions };
 }
 
 const GAME = 'GAME00000001';
@@ -104,6 +108,22 @@ test('resetGame очищает участников и пары и сбрасы�
   assert.equal([...docs.keys()].some((k) => k.includes('/players/')), false);
   assert.equal([...docs.keys()].some((k) => k.includes('/assignments/')), false);
   assert.equal(docs.get(`games/${GAME}`).drawn, false);
+});
+
+test('игрок слушает только свою пару, организатор — всю коллекцию', () => {
+  const { fs, auth, subscriptions } = createFake();
+  const store = createStore(fs, {}, auth, () => GAME);
+
+  store.watchGame(GAME, () => {}, false);
+  assert.equal(subscriptions.some((s) =>
+    s.ref.kind === 'collection' && s.ref.path === `games/${GAME}/assignments`), false);
+  assert.equal(subscriptions.some((s) =>
+    s.ref.path === `games/${GAME}/assignments/player-uid`), true);
+
+  subscriptions.length = 0;
+  store.watchGame(GAME, () => {}, true);
+  assert.equal(subscriptions.some((s) =>
+    s.ref.kind === 'collection' && s.ref.path === `games/${GAME}/assignments`), true);
 });
 
 test('signInOrganizer возвращает UID и не сохраняет пароль', async () => {

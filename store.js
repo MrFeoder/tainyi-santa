@@ -43,7 +43,7 @@ export function createStore(fs, db, auth, makeId = generateGameId) {
     return gameId;
   }
 
-  function watchGame(gameId, onSnapshot) {
+  function watchGame(gameId, onSnapshot, asOrganizer = false, onError = null) {
     let game = null;
     let players = [];
     let assignments = [];
@@ -55,15 +55,24 @@ export function createStore(fs, db, auth, makeId = generateGameId) {
       fs.onSnapshot(gameRef(gameId), (snapshot) => {
         game = snapshot.exists() ? snapshot.data() : null;
         emit();
-      }),
+      }, onError),
       fs.onSnapshot(playersCol(gameId), (snapshot) => {
         players = snapshotToArray(snapshot);
         emit();
-      }),
-      fs.onSnapshot(assignmentsCol(gameId), (snapshot) => {
-        assignments = snapshotToArray(snapshot);
-        emit();
-      }),
+      }, onError),
+      asOrganizer
+        ? fs.onSnapshot(assignmentsCol(gameId), (snapshot) => {
+          assignments = snapshotToArray(snapshot);
+          emit();
+        }, onError)
+        : (getCurrentUid()
+          ? fs.onSnapshot(assignmentRef(gameId, getCurrentUid()), (snapshot) => {
+            assignments = snapshot.exists()
+              ? [{ id: getCurrentUid(), ...snapshot.data() }]
+              : [];
+            emit();
+          }, onError)
+          : () => {}),
     ];
     return () => {
       closed = true;

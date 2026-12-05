@@ -13,6 +13,10 @@ export function isCreateMode(search) {
   return !new URLSearchParams(search).get('game');
 }
 
+export function isMissingGame(state) {
+  return state.game === null;
+}
+
 export function formatError(error) {
   const code = String((error && (error.code || error.message)) || '').toLowerCase();
   if (/permission-denied|unauthenticated/.test(code)) {
@@ -81,6 +85,12 @@ async function start() {
 
   function render(next) {
     state = next;
+    if (isMissingGame(state)) {
+      statusChip.textContent = 'Игра не найдена. Проверьте ссылку-приглашение.';
+      joinBtn.disabled = true;
+      byId('organizerBtn').hidden = true;
+      return;
+    }
     statusChip.textContent = state.game && state.game.drawn
       ? 'Жеребьёвка прошла'
       : 'Ожидается жеребьёвка';
@@ -154,7 +164,9 @@ async function start() {
   let unsubscribeWatch = null;
   function subscribe() {
     if (unsubscribeWatch) unsubscribeWatch();
-    unsubscribeWatch = store.watchGame(gameId, render);
+    unsubscribeWatch = store.watchGame(gameId, render, isOrganizer(), (error) => {
+      statusChip.textContent = formatError(error);
+    });
   }
   if (!createMode) subscribe();
 
@@ -168,6 +180,7 @@ async function start() {
     } else {
       byId('joinName').value = '';
       byId('joinWish').value = '';
+      byId('joinError').textContent = '';
       open('joinOverlay');
       byId('joinName').focus();
     }
@@ -182,7 +195,7 @@ async function start() {
       closeAll();
       open('cabinetOverlay');
     } catch (error) {
-      byId('organizerHint').textContent = formatError(error);
+      byId('joinError').textContent = formatError(error);
     }
   });
 
@@ -190,6 +203,7 @@ async function start() {
     const me = myPlayer();
     byId('joinName').value = me ? me.name : '';
     byId('joinWish').value = me ? me.wish || '' : '';
+    byId('joinError').textContent = '';
     closeAll();
     open('joinOverlay');
   });

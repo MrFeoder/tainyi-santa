@@ -211,8 +211,7 @@ async function start() {
         errorBox.textContent = 'Это не аккаунт организатора этой игры.';
         return;
       }
-      closeAll();
-      open('organizerOverlay');
+      window.location.reload();
     } catch (error) {
       errorBox.textContent = formatError(error);
     }

@@ -151,7 +151,12 @@ async function start() {
     }
   }
 
-  if (!createMode) store.watchGame(gameId, render);
+  let unsubscribeWatch = null;
+  function subscribe() {
+    if (unsubscribeWatch) unsubscribeWatch();
+    unsubscribeWatch = store.watchGame(gameId, render);
+  }
+  if (!createMode) subscribe();
 
   joinBtn.addEventListener('click', () => {
     if (createMode) {
@@ -212,7 +217,10 @@ async function start() {
         errorBox.textContent = 'Это не аккаунт организатора этой игры.';
         return;
       }
-      window.location.reload();
+      render(state);
+      subscribe();
+      closeAll();
+      open('organizerOverlay');
     } catch (error) {
       errorBox.textContent = formatError(error);
     }

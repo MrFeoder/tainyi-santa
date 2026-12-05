@@ -9,6 +9,10 @@ export function handleDeepLink(search) {
   return { gameId, error: null };
 }
 
+export function isCreateMode(search) {
+  return !new URLSearchParams(search).get('game');
+}
+
 export function formatError(error) {
   const code = String((error && (error.code || error.message)) || '').toLowerCase();
   if (/permission-denied|unauthenticated/.test(code)) {
@@ -41,11 +45,17 @@ function closeAll() {
 async function start() {
   const { db, auth, fs } = await import('./firebase.js');
   const store = createStore(fs, db, auth, generateGameId);
-  const link = handleDeepLink(window.location.search);
+  const search = window.location.search;
+  const createMode = isCreateMode(search);
+  const link = handleDeepLink(search);
   const statusChip = byId('statusChip');
   const joinBtn = byId('joinBtn');
 
-  if (link.error) {
+  if (createMode) {
+    statusChip.textContent = 'Организатор: войдите, чтобы создать игру. Игрок: откройте ссылку-приглашение.';
+    joinBtn.textContent = 'Создать игру';
+    byId('organizerBtn').hidden = true;
+  } else if (link.error) {
     statusChip.textContent = link.error;
     joinBtn.disabled = true;
     return;
@@ -53,11 +63,13 @@ async function start() {
 
   const gameId = link.gameId;
   let state = { game: null, players: [], assignments: [] };
-  try {
-    await store.ensurePlayerSession();
-  } catch (error) {
-    statusChip.textContent = formatError(error);
-    return;
+  if (!createMode) {
+    try {
+      await store.ensurePlayerSession();
+    } catch (error) {
+      statusChip.textContent = formatError(error);
+      return;
+    }
   }
 
   const isOrganizer = () => Boolean(state.game && store.getCurrentUid() === state.game.organizerUid);
@@ -138,9 +150,13 @@ async function start() {
     }
   }
 
-  store.watchGame(gameId, render);
+  if (!createMode) store.watchGame(gameId, render);
 
   joinBtn.addEventListener('click', () => {
+    if (createMode) {
+      open('loginOverlay');
+      return;
+    }
     if (myPlayer()) {
       open('cabinetOverlay');
     } else {
@@ -185,6 +201,11 @@ async function start() {
     errorBox.textContent = '';
     try {
       const uid = await store.signInOrganizer(byId('loginEmail').value, byId('loginPassword').value);
+      if (createMode) {
+        const newGameId = await store.createGame({ title: 'Тайный 5м', giftAmount: '1 000 ₽' });
+        window.location.href = `${window.location.pathname}?game=${newGameId}`;
+        return;
+      }
       if (!state.game || uid !== state.game.organizerUid) {
         await store.signOut();
         errorBox.textContent = 'Это не аккаунт организатора этой игры.';

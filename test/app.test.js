@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handleDeepLink, formatError } from '../app.js';
+import { handleDeepLink, formatError, isCreateMode } from '../app.js';
+
+test('без ссылки на игру включается режим создания', () => {
+  assert.equal(isCreateMode(''), true);
+  assert.equal(isCreateMode('?other=1'), true);
+  assert.equal(isCreateMode('?game=ABC123'), false);
+});
 
 test('handleDeepLink достаёт gameId из строки запроса', () => {
   assert.deepEqual(handleDeepLink('?game=ABC123'), { gameId: 'ABC123', error: null });
